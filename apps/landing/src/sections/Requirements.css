@@ -43,3 +43,7 @@
   .req__track{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:no-preference) and (max-width:1000px){.act{position:sticky;top:84px}.act__card{box-shadow:0 -1px 0 var(--line)}}
+
+/* Shartlar qismi arxivda bo'lsa, tepada ikki marta bo'shliq qolmasin */
+.req--short .req__pin{margin-top:0}
+@media (min-width:1001px) and (min-height:680px){.req--short{padding-top:0}}

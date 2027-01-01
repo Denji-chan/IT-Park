@@ -3,6 +3,9 @@ import { gsap, useGSAP, MQ } from '../lib/gsap.js';
 import { ACTIVITIES, MUSTS } from '../data/content.js';
 import './Requirements.css';
 
+// ARXIV (vaqtincha): "Kim rezident bo‘la oladi" qismi yashirilgan. Qaytarish uchun true qiling.
+const SHOW_MUSTS = false;
+
 /** Kompyuterda kartochkalar lentasi yonga yuradi, telefonda bir-birining ustiga taxlanadi. */
 export default function Requirements() {
   const root = useRef(null);
@@ -10,7 +13,7 @@ export default function Requirements() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
-    mm.add(MQ.motion, () => {
+    if (SHOW_MUSTS) mm.add(MQ.motion, () => {
       gsap.from('.req__intro h2 > *', { x: -120, opacity: 0, stagger: 0.2, ease: 'sine.out', scrollTrigger: { trigger: '.req__intro', start: 'top 95%', end: 'top 45%', scrub: 0.6 } });
 
       // Har shart ekran o'rtasiga yaqinlashganda belgilanadi, chapdagi hisob shunga qarab o'sadi
@@ -61,8 +64,8 @@ export default function Requirements() {
   }, { scope: root });
 
   return (
-    <section className="req sec" id="talab" ref={root}>
-      <div className="wrap req__top">
+    <section className={SHOW_MUSTS ? 'req sec' : 'req sec req--short'} id="talab" ref={root}>
+      {SHOW_MUSTS && <div className="wrap req__top">
         <div className="req__intro">
           <h2><b>Kim rezident</b> <span>bo‘la oladi</span></h2>
           <p>Uchta belgi ham qo‘yilsa, ariza topshirasiz.</p>
@@ -79,7 +82,7 @@ export default function Requirements() {
             </li>
           ))}
         </ol>
-      </div>
+      </div>}
       <div className="req__pin">
         <div className="wrap req__bar">
           <h3>30 ta faoliyat turi, 6 yo‘nalish</h3>
