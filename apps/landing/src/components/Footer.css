@@ -1,10 +1,10 @@
-.footer{background:var(--ink);color:#CDD4DB;margin:0 10px 10px;border-radius:28px;padding:clamp(36px,5vw,72px) 0 32px;font-size:15px}
+.footer{position:relative;z-index:1;background:var(--ink);color:#CDD4DB;padding:clamp(32px,5.4vh,56px) 0 24px;font-size:15px}
 .footer__cols{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:36px}
-.footer__logo{height:60px;color:#fff;margin-bottom:44px}
+.footer__logo{height:48px;color:#fff;margin-bottom:clamp(18px,3.4vh,34px)}
 .footer h3{color:#fff;font-size:17px;margin-bottom:10px}
 .footer ul{list-style:none;padding:0}
-.footer li a{display:inline-block;padding:7px 0;text-decoration:none}
+.footer li a{display:inline-block;padding:4px 0;text-decoration:none}
 .footer a:hover{color:#fff;text-decoration:underline}
-.footer__legal{border-top:1px solid #4A525B;margin-top:44px;padding-top:24px;max-width:none}
+.footer__legal{border-top:1px solid #4A525B;margin-top:clamp(16px,3vh,30px);padding-top:18px;max-width:none;font-size:13px;line-height:1.5}
 @media(max-width:1000px){.footer__cols{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.footer__cols>div:last-child{grid-column:1/-1}}

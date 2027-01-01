@@ -28,9 +28,9 @@ export default function App() {
         {/* ARXIV: "Arizadan guvohnomagacha 18 ish kuni" shu yerda turardi: <Steps />. Qaytarsangiz, content.js dagi NAV da 'Ariza' ni ham oching. */}
         <Duties />
         <Faq />
-        <Finale />
       </main>
-      <Footer />
+      {/* Footer yozuv ustiga ko'tariladi, shuning uchun Finale ichida */}
+      <Finale><Footer /></Finale>
     </>
   );
 }

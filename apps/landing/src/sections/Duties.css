@@ -13,11 +13,14 @@
 @media(max-width:1000px){.duty__loss{grid-template-columns:1fr}}
 @media(max-width:700px){.duty__cards,.duty__loss ul{grid-template-columns:1fr}.duty__card{min-height:230px}}
 
-/* Kompyuter: matn ekranda turadi, yashil fon butun ekranni egallab, 70svh scroll davomida saqlanadi */
+/* Kompyuter: matn ekranda turadi, yashil fon butun ekranni egallab, 55svh scroll davomida saqlanadi */
 @media (prefers-reduced-motion:no-preference) and (min-width:1001px) and (min-height:680px){
-  .duty__panel{height:170vh;height:170svh}
+  .duty__panel{height:155vh;height:155svh}
   .duty__view{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:76px 24px}
   .duty__view .head{margin-bottom:clamp(20px,4.6vh,60px)}
-  .duty__card{min-height:clamp(220px,36vh,380px);padding:clamp(20px,3.2vh,32px)}
+  .duty__card{min-height:clamp(300px,50vh,520px);padding:clamp(24px,3.6vh,40px)}
+  .duty__card b{font-size:clamp(60px,6.2vw,96px)}
+  .duty__card h3{font-size:clamp(22px,1.9vw,28px)}
+  .duty__card p{font-size:clamp(16px,1.25vw,18px);max-width:32ch}
   .duty__loss{margin-top:clamp(18px,4vh,44px)}
 }

@@ -122,13 +122,14 @@ export const LOSS = [
   'Soliq yoki bojxona imtiyozi noto‘g‘ri ishlatilsa',
 ];
 
+// [katta javob, savol, to'liq javob]. \n katta javobni ikki qatorga bo'ladi.
 export const FAQ = [
-  ['Nukusdagi kompaniya ham soliqdan ozodmi?', '2026-yil 3-dekabrda e’lon qilinishicha, poytaxt va viloyat markazlarida soliq imtiyozi faqat eksportga ishlaydigan IT kompaniyalarga qoladi, chekka tumandagi rezidentlar esa barcha soliqlardan ozod bo‘ladi. Nukusga qaysi qoida va qachondan qo‘llanishini filialdan aniqlang.'],
-  ['Eksport ulushi qancha bo‘lishi kerak?', '2027-yil 1-yanvardan kamida 35%. Bajarilsa, ajratma 1%. Bajarilmasa, yillik daromad 5–100 mlrd so‘m bo‘lganda 2%, undan oshganda 3%. Daromad 5 mlrd so‘mgacha bo‘lsa, har holda 1%.'],
-  ['Soliq imtiyozi qachon boshlanadi va qachongacha?', 'Kompaniya reyestrga kirgan oydan keyingi oyning 1-kunidan boshlanadi. Ofertada 2028-yil 1-yanvargacha deyilgan. Eksport daromadning yarmidan ko‘p bo‘lsa, 2040-yilgacha, QQSdan tashqari.'],
-  ['Bojsiz olib kelgan uskunani sotsam bo‘ladimi?', 'Uch yil davomida faqat o‘z ehtiyojingiz uchun ishlatasiz. Boshqa maqsadda ishlatilsa, imtiyoz summasi penya bilan undiriladi. Bojxona yig‘imi esa boshidan to‘lanadi.'],
-  ['Virtual ofis qanday olinadi?', 'Shaxsiy kabinet orqali ariza berasiz. Shartnomadan keyin ta’sis hujjatidagi yuridik manzil o‘zgartiriladi. Kompaniya rahbari O‘zbekiston fuqarosi bo‘lishi kerak.'],
-  ['Startapman, biznes-rejam tayyor emas. Nima qilay?', '“Raqamli startaplar” dasturi ishtirokchisiga rezident maqomi umumiy talablarsiz, to‘g‘ridan-to‘g‘ri beriladi. Ajratma odatda 1%. Dasturdan chiqsangiz, maqom ham bekor bo‘ladi.'],
-  ['Ofis ijarasi tekin bo‘lishi mumkinmi?', 'Hududdagi eksportchilar uchun “Zero Risk” dasturida bo‘sh joylarni tekin ijaraga berish muddati uch yilga uzaytirilishi e’lon qilingan. Nukus binosida joy borligini filial tasdiqlaydi.'],
-  ['Maqomdan o‘zim voz kechsam bo‘ladimi?', 'Ha, yozma ariza berasiz. Soliq imtiyozi keyingi oyning 1-kunidan, bojxona imtiyozi darhol to‘xtaydi. To‘langan ajratma qaytarilmaydi.'],
+  ['Filialdan\naniqlang', 'Nukusdagi kompaniya ham soliqdan ozodmi?', '2026-yil 3-dekabrda e’lon qilinishicha, poytaxt va viloyat markazlarida soliq imtiyozi faqat eksportga ishlaydigan IT kompaniyalarga qoladi, chekka tumandagi rezidentlar esa barcha soliqlardan ozod bo‘ladi. Nukusga qaysi qoida va qachondan qo‘llanishini filialdan aniqlang.'],
+  ['35%', 'Eksport ulushi qancha bo‘lishi kerak?', '2027-yil 1-yanvardan kamida 35%. Bajarilsa, ajratma 1%. Bajarilmasa, yillik daromad 5–100 mlrd so‘m bo‘lganda 2%, undan oshganda 3%. Daromad 5 mlrd so‘mgacha bo‘lsa, har holda 1%.'],
+  ['2028 yoki\n2040', 'Soliq imtiyozi qachon boshlanadi va qachongacha?', 'Kompaniya reyestrga kirgan oydan keyingi oyning 1-kunidan boshlanadi. Ofertada 2028-yil 1-yanvargacha deyilgan. Eksport daromadning yarmidan ko‘p bo‘lsa, 2040-yilgacha, QQSdan tashqari.'],
+  ['3 yil\nmumkin emas', 'Bojsiz olib kelgan uskunani sotsam bo‘ladimi?', 'Uch yil davomida faqat o‘z ehtiyojingiz uchun ishlatasiz. Boshqa maqsadda ishlatilsa, imtiyoz summasi penya bilan undiriladi. Bojxona yig‘imi esa boshidan to‘lanadi.'],
+  ['Onlayn\nariza', 'Virtual ofis qanday olinadi?', 'Shaxsiy kabinet orqali ariza berasiz. Shartnomadan keyin ta’sis hujjatidagi yuridik manzil o‘zgartiriladi. Kompaniya rahbari O‘zbekiston fuqarosi bo‘lishi kerak.'],
+  ['Yo‘li bor', 'Startapman, biznes-rejam tayyor emas. Nima qilay?', '“Raqamli startaplar” dasturi ishtirokchisiga rezident maqomi umumiy talablarsiz, to‘g‘ridan-to‘g‘ri beriladi. Ajratma odatda 1%. Dasturdan chiqsangiz, maqom ham bekor bo‘ladi.'],
+  ['Balki', 'Ofis ijarasi tekin bo‘lishi mumkinmi?', 'Hududdagi eksportchilar uchun “Zero Risk” dasturida bo‘sh joylarni tekin ijaraga berish muddati uch yilga uzaytirilishi e’lon qilingan. Nukus binosida joy borligini filial tasdiqlaydi.'],
+  ['Ha', 'Maqomdan o‘zim voz kechsam bo‘ladimi?', 'Ha, yozma ariza berasiz. Soliq imtiyozi keyingi oyning 1-kunidan, bojxona imtiyozi darhol to‘xtaydi. To‘langan ajratma qaytarilmaydi.'],
 ];
