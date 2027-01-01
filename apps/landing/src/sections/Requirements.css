@@ -10,7 +10,7 @@
 .act__card{background:var(--paper);border-radius:18px;padding:28px 28px 30px;height:100%}
 .act ul{list-style:none;padding:0;margin-top:18px;font-size:15px;line-height:1.4}
 .act li{display:grid;grid-template-columns:30px 1fr;padding:9px 0;border-top:1px solid #E4E8EC}
-.act i{font-style:normal;color:#2f7d21;font-variant-numeric:tabular-nums}
+.act i{font-style:normal;color:var(--green-text);font-variant-numeric:tabular-nums}
 .req .note{margin-top:28px;max-width:1480px}
 
 @media(prefers-reduced-motion:no-preference) and (min-width:1001px) and (min-height:680px){

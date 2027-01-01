@@ -1,7 +1,7 @@
 .steps{padding-top:calc(var(--gap)*.6)}
 .steps__pin{padding-top:calc(var(--gap)*.4)}
 .steps__pin .wrap{width:100%}
-.steps__day{font-style:normal;font-weight:600;color:#2f8420;font-variant-numeric:tabular-nums;display:inline-block;min-width:1.25em}
+.steps__day{font-style:normal;font-weight:600;color:var(--green-text);font-variant-numeric:tabular-nums;display:inline-block;min-width:1.25em}
 .steps__chart{--d:calc(100%/var(--total));position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--d))}
 .steps__now{position:absolute;z-index:2;top:-14px;bottom:26px;width:2px;margin-left:-1px;background:var(--green);left:100%}
 .steps__now:before{content:"";position:absolute;top:-6px;left:-5px;width:12px;height:12px;border-radius:3px;background:var(--green)}

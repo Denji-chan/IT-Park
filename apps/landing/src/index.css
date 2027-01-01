@@ -1,6 +1,6 @@
 :root{
   --ground:#EEF1F4; --paper:#fff; --ink:#23272C; --soft:#59616B; --line:#CDD4DB;
-  --green:#4CB53A; --on-green:#0d1a0a; --lamp:#FFD99A; --night:#1B2733;
+  --green:#7CBA29; --green-hi:#8DCB39; --green-text:#4A7512; --on-green:#111a05; --lamp:#FFD99A; --night:#1B2733;
   --pad:clamp(20px,5vw,80px); --gap:clamp(88px,12vw,176px);
 }
 *{box-sizing:border-box;margin:0}
@@ -25,7 +25,9 @@ h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;transition:background .2s}
 .btn:hover{background:#000}
 .btn--green{background:var(--green);color:var(--on-green)}
-.btn--green:hover{background:#5fca4c}
+.btn--green:hover{background:var(--green-hi)}
+.logo{display:block;height:46px;width:auto}
+.logo__mark{fill:var(--green)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 @media(max-width:1000px){.head{grid-template-columns:1fr}}

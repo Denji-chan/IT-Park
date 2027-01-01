@@ -17,11 +17,18 @@ export const NAV = [
   ['#savol', 'Savollar'],
 ];
 
-export const FACTS = [
-  ['17', 'qavatli bino'],
-  ['30', 'faoliyat turi'],
-  ['15', 'ish kunida qaror'],
-];
+// Hero: bitta ulkan so'z, o'rtasidagi harflar qisman bino orqasiga kiradi.
+// `fit`: o'ng yarmining binodan chiqib turgan eni (em). Kichraytirilsa, so'z kattalashadi.
+// `tuck`: [chap, o'ng] yarim bino ortiga necha em kiradi.
+export const HERO = {
+  title: 'Bugun startap, ertaga rezident. Nukusda IT Park rezidenti bo‘ling',
+  top: 'Bugun startap, ertaga',
+  word: ['Rezi', 'dent'],
+  fit: 2.03,
+  tuck: [0.126, 0.16],
+  pivot: -0.09, // telefonda: (chap eni - o'ng eni) / 2, em
+  cta: 'Ariza topshirish',
+};
 
 export const NUMBERS = [
   ['0%', 'Foyda solig‘i'],

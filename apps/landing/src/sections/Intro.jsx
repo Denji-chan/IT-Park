@@ -41,7 +41,7 @@ export default function Intro() {
   return (
     <div ref={root}>
       <section className="intro sec wrap">
-        <h2><b>{words('IT biznesni Nukusda yuriting,')}</b> <span>{words('mijozni dunyodan toping')}</span></h2>
+        <h2><b>{words('Rezident nima to‘laydi,')}</b> <span>{words('nima to‘lamaydi')}</span></h2>
         <div className="intro__trio">
           <div className="intro__left">
             <div className="intro__count"><b data-count="108">108</b>Qoraqalpog‘istondagi rezident, 2024-yil avgust</div>
