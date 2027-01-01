@@ -14,17 +14,4 @@ export const MQ = {
   narrow: `${MOTION} and (max-width: 1000px), ${MOTION} and (max-height: 679px)`,
 };
 
-/** Elementdagi raqamni timeline ichida sanaydi: "7,5%" -> 0,0% ... 7,5% */
-export function countUp(tl, el, vars = {}, at) {
-  const [, num, tail] = el.dataset.count.match(/^([\d,]+)(.*)$/);
-  const to = parseFloat(num.replace(',', '.'));
-  const digits = num.includes(',') ? 1 : 0;
-  const state = { v: 0 };
-  const draw = () => {
-    el.textContent = state.v.toFixed(digits).replace('.', ',') + tail;
-  };
-  draw();
-  return tl.to(state, { v: to, onUpdate: draw, ...vars }, at);
-}
-
 export { gsap, ScrollTrigger, useGSAP };

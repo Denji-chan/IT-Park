@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP, MQ } from '../lib/gsap.js';
 import { HERO, LINKS } from '../data/content.js';
+import ArrowDot from '../components/ArrowDot.jsx';
 import Logo from '../components/Logo.jsx';
 import bg from '../assets/bg.webp';
 import cut from '../assets/cut.webp';
@@ -83,7 +84,7 @@ export default function Hero() {
           <a className="hero__brand" href="#top"><Logo /><small>Konsept, rasmiy sayt emas</small></a>
           <p className="hero__cue" aria-hidden="true">Pastga aylantiring</p>
           <p className="hero__top" aria-hidden="true">{HERO.top}</p>
-          <a className="btn btn--green hero__cta" href={LINKS.portal} target="_blank" rel="noopener">{HERO.cta}</a>
+          <a className="btn btn--green hero__cta" href={LINKS.portal} target="_blank" rel="noopener">{HERO.cta}<ArrowDot /></a>
         </div>
       </div>
     </header>

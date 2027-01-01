@@ -26,6 +26,10 @@ h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .btn:hover{background:#000}
 .btn--green{background:var(--green);color:var(--on-green)}
 .btn--green:hover{background:var(--green-hi)}
+.arrow-dot{flex:none;width:40px;height:40px;overflow:visible}
+.arrow-dot circle{fill:#fff}
+.arrow-dot path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+a:hover>.arrow-dot path{transform:translate(1.5px,-1.5px)}
 .logo{display:block;height:46px;width:auto}
 .logo__mark{fill:var(--green)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

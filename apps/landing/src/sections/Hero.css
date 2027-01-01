@@ -22,7 +22,8 @@
 @keyframes cue{from{background-position:0 100%}to{background-position:0 -100%}}
 /* Kichkina matn "R" yonida, "ez" ustidagi bo'shliqda turadi: .66em = R eni, .64em = kichik harf bo'yi */
 .hero__top{position:absolute;left:calc(var(--L) + var(--fs)*.66);top:calc(var(--base) - var(--fs)*.64);transform:translateY(-100%);font-size:calc(var(--fs)*.094);line-height:1;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
-.hero__cta{position:absolute;right:var(--M);bottom:max(36px,3.4cqh);font-size:clamp(17px,1.1cqw,26px);min-height:clamp(56px,3.6cqw,84px);padding-inline:1.7em;border-radius:99px}
+.hero__cta{position:absolute;right:var(--M);bottom:max(36px,3.4cqh);font-size:clamp(17px,1.1cqw,26px);min-height:clamp(56px,3.6cqw,84px);gap:.9em;padding-inline:1.6em .5em;border-radius:99px}
+.hero__cta .arrow-dot{width:2.5em;height:2.5em}
 @media(prefers-reduced-motion:reduce){.hero__cue{display:none}}
 
 /* Tik ekran: so'z tom ustida turadi va bino orqasidan ko'tariladi */
@@ -38,6 +39,6 @@
   .hero__top{top:calc(20cqh + var(--base) - var(--fs)*.74 - .7em);left:0;right:0;text-align:center;font-size:clamp(21px,5.6cqw,40px)}
   .hero__brand .logo{height:40px}
   .hero__brand{gap:10px}.hero__brand small{font-size:11px;padding-left:10px}
-  .hero__cta{left:var(--M);bottom:32px}
+  .hero__cta{left:var(--M);bottom:32px;justify-content:space-between}
   .hero__shade{inset:45% 0 0}
 }
