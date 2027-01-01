@@ -39,7 +39,7 @@ export default function Intro() {
           </div>
           <div className="intro__pic">
             <div className="intro__mask"><img src={gate} alt="Binoning kirish qismi" /></div>
-            <a className="intro__tag" href="#tekshir"><span>Kompaniyangiz<br />mos keladimi? <b>Hozir<br />tekshiring.</b></span><ArrowDot /></a>
+            <a className="intro__tag" href="#talab"><span>Kompaniyangiz<br />mos keladimi? <b>Hozir<br />tekshiring.</b></span><ArrowDot /></a>
           </div>
           <div className="intro__right"><h3>Ariza onlayn</h3><p>Biznes-reja va elektron imzo yetadi. Nizomda yozilmagan hujjatni sizdan so‘rashga haqlari yo‘q.</p></div>
         </div>

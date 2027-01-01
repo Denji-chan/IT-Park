@@ -12,7 +12,7 @@ export const LINKS = {
 export const NAV = [
   ['#qulaylik', 'Qulayliklar'],
   ['#talab', 'Talablar'],
-  ['#ariza', 'Ariza'],
+  // ARXIV (Steps bo'limi bilan qaytadi): ['#ariza', 'Ariza'],
   ['#majburiyat', 'Majburiyatlar'],
   ['#savol', 'Savollar'],
 ];

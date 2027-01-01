@@ -6,8 +6,8 @@ import Intro from './sections/Intro.jsx';
 import Perks from './sections/Perks.jsx';
 import Directions from './sections/Directions.jsx';
 // ARXIV: import Requirements from './sections/Requirements.jsx';
-import Checker from './sections/Checker.jsx';
-import Steps from './sections/Steps.jsx';
+// ARXIV: import Checker from './sections/Checker.jsx';
+// ARXIV: import Steps from './sections/Steps.jsx';
 import Duties from './sections/Duties.jsx';
 import Faq from './sections/Faq.jsx';
 import Finale from './sections/Finale.jsx';
@@ -24,8 +24,8 @@ export default function App() {
         <Perks />
         {/* ARXIV: "Kim rezident bo‘la oladi" shu yerda turardi: <Requirements /> */}
         <Directions />
-        <Checker />
-        <Steps />
+        {/* ARXIV: "Mos kelamanmi?" shu yerda turardi: <Checker />. Qaytarsangiz, Nav va Intro dagi #talab ni #tekshir qiling. */}
+        {/* ARXIV: "Arizadan guvohnomagacha 18 ish kuni" shu yerda turardi: <Steps />. Qaytarsangiz, content.js dagi NAV da 'Ariza' ni ham oching. */}
         <Duties />
         <Faq />
         <Finale />

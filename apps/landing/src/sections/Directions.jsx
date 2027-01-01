@@ -57,7 +57,7 @@ export default function Directions() {
       };
 
       gsap.to(shade, { in: 1, ease: 'sine.inOut', onUpdate: paint, scrollTrigger: { trigger: section, start: 'top 100%', end: 'top 32%', scrub: SOFT } });
-      gsap.to(shade, { out: 1, ease: 'sine.inOut', onUpdate: paint, scrollTrigger: { trigger: section, start: 'bottom 98%', end: 'bottom 58%', scrub: SOFT } });
+      gsap.to(shade, { out: 1, ease: 'sine.inOut', onUpdate: paint, scrollTrigger: { trigger: section, start: wide ? 'bottom 98%' : 'bottom 116%', end: wide ? 'bottom 58%' : 'bottom 84%', scrub: SOFT } });
       gsap.fromTo(heading, { opacity: 0, y: 36 }, { opacity: 1, y: 0, ease: 'sine.out', scrollTrigger: { trigger: section, start: 'top 66%', end: 'top 26%', scrub: SOFT } });
 
       // Joylashuv offsetTop dan olinadi, chunki unga bloklarning o'z siljishi ta'sir qilmaydi.

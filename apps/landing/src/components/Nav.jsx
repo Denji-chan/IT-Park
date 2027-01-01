@@ -26,7 +26,7 @@ export default function Nav() {
         {NAV.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         <span className="nav__bar" />
       </div>
-      <a className="btn nav__btn" href="#tekshir">Tekshirish</a>
+      <a className="btn nav__btn" href="#talab">Tekshirish</a>
     </nav>
   );
 }
