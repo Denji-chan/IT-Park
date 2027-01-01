@@ -87,14 +87,15 @@ export const MUSTS = [
   ['Rejangiz tayyor', 'Biznes-rejada xizmat, hajm va daromad raqamlarda yozilgan. Ekspertlar shuni ko‘rib chiqadi.'],
 ];
 
+// name/text: saytdagi qisqa nom va izoh. title: ro'yxat oynasidagi to'liq nom.
 // Raqam: nizom 2-ilovasidagi tartib raqami
 export const ACTIVITIES = [
-  { id: 'soft', title: 'Dasturiy mahsulot', items: [[1, 'Dastur va o‘yin ishlab chiqish, sotish'], [2, 'Joriy etish, qo‘llab-quvvatlash, o‘rgatish'], [3, 'Dasturni takomillashtirish'], [6, 'O‘z dasturidan reklama va qo‘shimcha daromad'], [7, 'Avtomatlashtirilgan boshqaruv tizimi'], [10, 'O‘z dasturida so‘rov bo‘yicha axborot xizmati']] },
-  { id: 'data', title: 'Ma’lumot va konsalting', items: [[4, 'Ma’lumotlar bazasini yaratish, yuritish'], [5, 'Ma’lumotlarni qayta ishlash'], [8, 'Biznes-tahlil va IT maslahat'], [9, 'Axborot tizimlari auditi'], [15, 'Axborot himoyasi, elektron imzo'], [26, 'Data-markaz va co-location']] },
-  { id: 'export', title: 'Eksport va autsorsing', items: [[11, 'Xorijiy mijozga biznes-jarayon autsorsingi'], [18, 'Axborot xizmatlari eksporti'], [23, 'Kamida ikki davlatda ishlaydigan eksportchi'], [24, 'Autsorsing eksporti va shu yo‘nalishda ta’lim'], [25, 'Bilim jarayonlari autsorsingi (KPO)']] },
-  { id: 'hard', title: 'Qurilma va tadqiqot', items: [[12, 'O‘zi yaratgan elektronika va material savdosi'], [13, 'Aloqa, radio va radar tizimlari'], [14, 'Yuqori texnologik qurilma, prototip'], [16, 'Aqlli qurilmalar tarmog‘i (IoT)'], [27, 'Ilmiy-tadqiqot va tajriba ishlari'], [28, 'Aerokosmik texnologiya']] },
-  { id: 'media', title: 'Dizayn, o‘yin, media', items: [[19, 'Veb, grafika, 3D, interfeys va moushn-dizayn'], [20, 'Dasturda multfilm yaratish'], [22, 'Kibersport xizmatlari'], [30, 'Yirik onlayn OAV: 1 mln auditoriya, 25 xodim']] },
-  { id: 'edu', title: 'Ta’lim va startap', items: [[17, 'IT ta’lim, jumladan onlayn'], [21, 'IT loyihalarga venchur mablag‘ va akseleratsiya'], [29, '“Raqamli startaplar” ishtirokchisi']] },
+  { id: 'soft', name: 'Dastur', text: 'Dastur va o‘yin yaratasiz, sotasiz', title: 'Dasturiy mahsulot', items: [[1, 'Dastur va o‘yin ishlab chiqish, sotish'], [2, 'Joriy etish, qo‘llab-quvvatlash, o‘rgatish'], [3, 'Dasturni takomillashtirish'], [6, 'O‘z dasturidan reklama va qo‘shimcha daromad'], [7, 'Avtomatlashtirilgan boshqaruv tizimi'], [10, 'O‘z dasturida so‘rov bo‘yicha axborot xizmati']] },
+  { id: 'data', name: 'Ma’lumot', text: 'Baza, tahlil, audit, axborot himoyasi', title: 'Ma’lumot va konsalting', items: [[4, 'Ma’lumotlar bazasini yaratish, yuritish'], [5, 'Ma’lumotlarni qayta ishlash'], [8, 'Biznes-tahlil va IT maslahat'], [9, 'Axborot tizimlari auditi'], [15, 'Axborot himoyasi, elektron imzo'], [26, 'Data-markaz va co-location']] },
+  { id: 'export', name: 'Autsorsing', text: 'Xorijiy mijozga xizmat ko‘rsatasiz', title: 'Eksport va autsorsing', items: [[11, 'Xorijiy mijozga biznes-jarayon autsorsingi'], [18, 'Axborot xizmatlari eksporti'], [23, 'Kamida ikki davlatda ishlaydigan eksportchi'], [24, 'Autsorsing eksporti va shu yo‘nalishda ta’lim'], [25, 'Bilim jarayonlari autsorsingi (KPO)']] },
+  { id: 'hard', name: 'Qurilma', text: 'Elektronika, IoT, prototip, tadqiqot', title: 'Qurilma va tadqiqot', items: [[12, 'O‘zi yaratgan elektronika va material savdosi'], [13, 'Aloqa, radio va radar tizimlari'], [14, 'Yuqori texnologik qurilma, prototip'], [16, 'Aqlli qurilmalar tarmog‘i (IoT)'], [27, 'Ilmiy-tadqiqot va tajriba ishlari'], [28, 'Aerokosmik texnologiya']] },
+  { id: 'media', name: 'Dizayn', text: 'Veb, 3D, multfilm, kibersport', title: 'Dizayn, o‘yin, media', items: [[19, 'Veb, grafika, 3D, interfeys va moushn-dizayn'], [20, 'Dasturda multfilm yaratish'], [22, 'Kibersport xizmatlari'], [30, 'Yirik onlayn OAV: 1 mln auditoriya, 25 xodim']] },
+  { id: 'edu', name: 'Ta’lim', text: 'IT kurslar, startap va akselerator', title: 'Ta’lim va startap', items: [[17, 'IT ta’lim, jumladan onlayn'], [21, 'IT loyihalarga venchur mablag‘ va akseleratsiya'], [29, '“Raqamli startaplar” ishtirokchisi']] },
 ];
 
 // from/days: 18 ish kunlik o'qda boshlanishi va davomiyligi

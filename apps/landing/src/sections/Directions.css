@@ -1,0 +1,78 @@
+/* Rangli bloklar. Joylashuv oddiy CSS to'r, harakatini Directions.jsx boshqaradi. */
+.dirs{margin-top:var(--gap)}
+.dirs__stage{display:flex;flex-direction:column;gap:clamp(20px,3.4vh,40px);position:relative;padding-inline:max(var(--pad),calc((100vw - 1480px)/2 + var(--pad)))}
+.dirs h2{width:max-content;max-width:100%}
+.dirs__grid{list-style:none;padding:0;display:grid;gap:14px;min-height:640px;
+  grid-template-columns:repeat(12,1fr);grid-template-rows:1fr 1fr .6fr;
+  grid-template-areas:"s s s s s d d d d x x x" "s s s s s h h h e e e e" "m m m m m m m m m m m m"}
+.dir{container-type:size;min-width:0;border-radius:28px;overflow:hidden;background:var(--paper);color:var(--ink)}
+.dir--soft{grid-area:s}.dir--data{grid-area:d}.dir--export{grid-area:x}.dir--hard{grid-area:h}.dir--edu{grid-area:e}.dir--media{grid-area:m}
+.dir--data{background:#252B31;color:#fff}
+.dir--export,.dir--hard{background:#DDE4EB}
+.dir--edu{background:var(--green);color:var(--on-green)}
+.dir button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;height:100%;padding:clamp(16px,1.7vw,28px);border:0;border-radius:inherit;background:none;text-align:left;cursor:pointer}
+.dir button:focus-visible{outline-offset:-6px}
+.dir b,.dir__text{position:relative}
+.dir b{font-size:clamp(22px,2.2vw,36px);font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.dir__text{display:block;margin-top:6px;padding-right:48px;max-width:17em;font-size:clamp(14px,1.1vw,17px);line-height:1.35;text-wrap:balance}
+.dir--soft b{font-size:clamp(32px,4vw,64px)}
+.dir--soft .dir__text{font-size:clamp(16px,1.35vw,21px)}
+.dir .arrow-dot{position:absolute;right:clamp(12px,1.4vw,22px);bottom:clamp(12px,1.4vw,22px)}
+.dir--soft .arrow-dot circle,.dir--media .arrow-dot circle{fill:var(--green)}
+.dir:hover .arrow-dot path{transform:translate(1.5px,-1.5px)}
+/* Buyum blok chetidan sal chiqib turadi */
+.dir__art{position:absolute;right:-16px;top:-14px;width:min(58cqw,82cqh)}
+.dir__art img{width:100%;height:auto;transition:transform .35s ease-out}
+.dir:hover img{transform:scale(1.05) rotate(-2deg)}
+.dir--soft .dir__art{right:-5cqw;top:-3cqh;width:min(88cqw,72cqh)}
+.dir--export .dir__art,.dir--hard .dir__art{top:-20px;width:min(50cqw,70cqh)}
+.dir--edu .dir__art{right:3cqw;top:5cqh;width:min(52cqw,90cqh)}
+.dir--media .dir__art{right:110px;top:-34cqh;width:min(40cqw,175cqh)}
+
+.is-live .dirs__stage{height:100vh;height:100svh;justify-content:center;padding-top:96px;padding-bottom:32px;overflow:hidden}
+.is-live .dirs__grid{flex:1;min-height:0;max-height:790px}
+
+/* Past kompyuter ekrani: sarlavha bir qatorda, bloklarga ko'proq joy qoladi */
+@media(min-width:1001px) and (max-height:900px){
+  .dirs h2 b,.dirs h2 span{display:inline}
+  .dir--media .dir__text{max-width:none}
+}
+@media(min-width:1001px) and (max-height:780px){
+  .is-live .dirs__stage{padding-top:84px;padding-bottom:20px;gap:18px}
+  .dirs h2{font-size:44px}
+  .dir button{padding-block:14px}
+}
+
+@media(max-width:1000px){.is-live .dirs__stage{padding-top:76px;padding-bottom:20px}}
+@media(max-width:1000px) and (orientation:portrait){
+  .dirs__grid{gap:10px;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);grid-template-areas:"s d" "x h" "m e"}
+  .dir{border-radius:22px}
+  .dir--hard{background:var(--paper)}
+  .dir b,.dir--soft b{font-size:clamp(21px,5.6vw,40px)}
+  .dir__text,.dir--soft .dir__text{font-size:clamp(13px,3.4vw,20px);padding-right:0;max-width:none}
+  .dir .dir__art{right:-6cqw;top:-3cqh;width:min(74cqw,60cqh)}
+  .dir .arrow-dot{display:none}
+}
+@media(max-width:1000px) and (orientation:portrait) and (max-height:720px){.dir .dir__text{display:none}.dir .dir__art{width:min(74cqw,72cqh)}}
+@media(max-height:560px) and (orientation:landscape){
+  .is-live .dirs__stage{padding-top:18px;gap:12px}
+  .dirs h2{font-size:24px}
+  .dirs__grid{gap:8px;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;grid-template-areas:"s d x" "h m e"}
+  .dir b,.dir--soft b{font-size:20px}
+  .dir .dir__text{display:none}
+  .dir .dir__art{right:0;top:-4cqh;width:min(56cqw,92cqh)}
+  .dir .arrow-dot{display:none}
+}
+
+/* Ro'yxat oynasi. Oyna butun ekranni egallaydi va o'zi aylanadi, orqadagi sahifa qimirlamaydi. */
+.acts{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;border:0;padding:0;background:none;color:var(--ink);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.acts::backdrop{background:rgba(14,17,19,.72)}
+.acts__room{display:grid;place-items:center;min-height:calc(100% + 1px);padding:20px}
+.acts__sheet{width:min(100%,620px);padding:clamp(24px,4vw,44px);border-radius:32px;background:var(--paper)}
+.acts__sheet img{width:96px;height:auto;margin-bottom:20px}
+.acts__sheet h3{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.035em}
+.acts__sheet ul{list-style:none;padding:0;margin:18px 0}
+.acts__sheet li{display:grid;grid-template-columns:36px 1fr;padding:11px 0;border-top:1px solid #E1E6EB;line-height:1.4}
+.acts__sheet li i{font-style:normal;font-weight:500;color:var(--green-text)}
+.acts__sheet p{font-size:13.5px;line-height:1.45;color:var(--soft)}
+.acts__sheet .btn{margin-top:22px;cursor:pointer;border:0}

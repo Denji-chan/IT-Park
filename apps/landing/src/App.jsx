@@ -4,7 +4,8 @@ import Footer from './components/Footer.jsx';
 import Hero from './sections/Hero.jsx';
 import Intro from './sections/Intro.jsx';
 import Perks from './sections/Perks.jsx';
-import Requirements from './sections/Requirements.jsx';
+import Directions from './sections/Directions.jsx';
+// ARXIV: import Requirements from './sections/Requirements.jsx';
 import Checker from './sections/Checker.jsx';
 import Steps from './sections/Steps.jsx';
 import Duties from './sections/Duties.jsx';
@@ -21,7 +22,8 @@ export default function App() {
       <main>
         <Intro />
         <Perks />
-        <Requirements />
+        {/* ARXIV: "Kim rezident bo‘la oladi" shu yerda turardi: <Requirements /> */}
+        <Directions />
         <Checker />
         <Steps />
         <Duties />
