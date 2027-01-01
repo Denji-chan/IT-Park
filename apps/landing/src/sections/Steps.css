@@ -1,0 +1,35 @@
+.steps{padding-top:calc(var(--gap)*.6)}
+.steps__pin{padding-top:calc(var(--gap)*.4)}
+.steps__pin .wrap{width:100%}
+.steps__day{font-style:normal;font-weight:600;color:#2f8420;font-variant-numeric:tabular-nums;display:inline-block;min-width:1.25em}
+.steps__chart{--d:calc(100%/var(--total));position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--d))}
+.steps__now{position:absolute;z-index:2;top:-14px;bottom:26px;width:2px;margin-left:-1px;background:var(--green);left:100%}
+.steps__now:before{content:"";position:absolute;top:-6px;left:-5px;width:12px;height:12px;border-radius:3px;background:var(--green)}
+.step{position:relative;height:clamp(84px,11.5vh,112px);margin-bottom:10px}
+.step__bar{position:absolute;inset:0 auto 0 calc(var(--d)*var(--from));width:calc(var(--d)*var(--days));background:var(--paper);border-radius:12px;padding:16px 20px}
+.step--dark .step__bar{background:var(--ink);color:#fff}
+.step--green .step__bar{background:var(--green);color:var(--on-green)}
+.step strong{font-weight:600;white-space:nowrap}
+.step__text{position:absolute;top:14px;max-width:440px}
+.step__text p{font-size:15px;line-height:1.4;margin-top:4px;color:var(--soft)}
+.step--right .step__text{left:calc(var(--d)*(var(--from) + var(--days)) + 20px)}
+.step--left .step__text{right:calc(100% - var(--d)*var(--from) + 20px);text-align:right}
+.step--in .step__text{left:calc(var(--d)*var(--from) + 150px)}
+.steps__ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);padding-top:6px}
+.steps__after{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;padding-top:44px}
+.steps__after p{color:var(--soft);margin-top:8px;max-width:52ch}
+@media(prefers-reduced-motion:no-preference) and (min-width:1001px) and (min-height:680px){
+  .steps__pin{height:100vh;height:100svh;display:flex;align-items:center;padding-top:60px}
+  .steps__pin .head{margin-bottom:clamp(28px,5vh,56px)}
+  .steps__after{padding-top:0}
+}
+@media(max-width:1000px){.steps__after{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .steps__chart{background:none}
+  .steps__now,.steps__ticks{display:none}
+  .step{height:auto;display:grid}
+  .step__bar{position:absolute;inset:0;width:100%}
+  .step .step__text{position:relative;inset:auto;text-align:left;padding:46px 20px 20px;max-width:none;top:0}
+  .step--dark .step__text,.step--dark .step__text p{color:#fff}
+  .step--green .step__text p{color:var(--on-green)}
+}

@@ -1,0 +1,45 @@
+.perks{margin-top:var(--gap)}
+.perks__frame{margin-inline:10px;border-radius:28px;background:var(--night);color:#fff;display:grid;grid-template-columns:43% 1fr;overflow:hidden}
+.perks__scene{position:relative;overflow:hidden;min-height:480px}
+.perks__camera{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.perks__edge{fill:none;stroke:var(--lamp);stroke-width:1.4}
+.perks__side{padding:clamp(28px,5vw,80px)}
+.perks__rail{display:none}
+.perk{padding-block:28px;border-top:1px solid #3A4956}
+.perk__short{color:var(--lamp);font-size:16px}
+.perk h3{font-size:clamp(30px,3.4vw,54px);letter-spacing:-.035em;line-height:1.05;margin:6px 0 18px}
+.perk p:not(.perk__short),.perk ul{color:#DCE4EB;max-width:56ch}
+.perk ul{padding-left:1.1em;margin-top:14px}
+.perk li{margin-bottom:6px}
+.perk a{text-underline-offset:4px;white-space:nowrap}
+.perk .perk__areas{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:16px 0}
+.perk__areas li{border:1px solid #5B6C7B;border-radius:8px;padding:8px 14px;margin:0}
+.perks__note{font-size:14px;color:#9DABB8}
+
+/* Scroll rejimi: bitta ekran, qulayliklar ustma-ust almashadi */
+@media(prefers-reduced-motion:no-preference){
+  .perks__pin{height:100vh;height:100svh;padding-block:10px}
+  .perks__frame{height:100%}
+  .perks__side{display:flex;flex-direction:column;padding-top:96px;min-height:0}
+  .perks h2{color:#9DABB8;font-size:clamp(24px,2.3vw,34px)}
+  .perks h2 b,.perks h2 span{display:inline}
+  .perks__body{flex:1;display:grid;grid-template-columns:28px 1fr;gap:clamp(18px,2.6vw,40px);align-items:center;min-height:0}
+  .perks__rail{position:relative;display:flex;flex-direction:column-reverse;justify-content:space-between;height:min(380px,80%);width:28px}
+  .perks__rail:before,.perks__rail-fill{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:#3A4956}
+  .perks__rail-fill{background:var(--lamp);transform-origin:50% 100%}
+  .perks__rail button{position:relative;width:28px;height:28px;border:0;background:none;cursor:pointer;padding:0}
+  .perks__rail button:before{content:"";position:absolute;inset:8px;border-radius:3px;background:#3A4956;transition:background .2s,inset .2s}
+  .perks__rail button[aria-current=true]:before{background:var(--lamp);inset:4px;box-shadow:0 0 22px #ffd99a99}
+  .perks__stack{display:grid;align-items:center}
+  .perk{grid-area:1/1;border:0;padding:0}
+  .perk:not(:first-child){visibility:hidden}
+}
+@media(max-width:1000px){
+  .perks__frame{grid-template-columns:1fr;grid-template-rows:minmax(0,38%) 1fr}
+  .perks__side{padding:22px 22px 16px}
+  .perks__scene{min-height:0}
+  .perk{font-size:15px;line-height:1.45}
+  .perk h3{margin-bottom:10px}.perk ul{margin-top:10px}.perk .perk__areas{margin:10px 0;gap:6px}.perk__areas li{padding:5px 10px}
+  .perks__rail{height:82%}.perks__note{font-size:13px}
+}
+@media(max-width:1000px) and (prefers-reduced-motion:reduce){.perks__frame{grid-template-rows:420px auto}}
