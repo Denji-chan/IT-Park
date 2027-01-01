@@ -3,11 +3,6 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { gsap, ScrollTrigger, MQ } from './gsap.js';
 
-let lenis = null;
-
-/** Berilgan balandlikka (px) yumshoq olib boradi. */
-export const scrollToY = (y) => (lenis ? lenis.scrollTo(y) : window.scrollTo(0, y));
-
 /** Sahifani yumshoq aylantiradi va ScrollTrigger bilan bitta soatda yuritadi. */
 export function useSmoothScroll() {
   useEffect(() => {
@@ -17,7 +12,7 @@ export function useSmoothScroll() {
 
     const mm = gsap.matchMedia();
     mm.add(MQ.motion, () => {
-      lenis = new Lenis({ lerp: 0.09, anchors: true });
+      const lenis = new Lenis({ lerp: 0.09, anchors: true });
       const raf = (time) => lenis.raf(time * 1000);
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(raf);
@@ -25,7 +20,6 @@ export function useSmoothScroll() {
       return () => {
         gsap.ticker.remove(raf);
         lenis.destroy();
-        lenis = null;
       };
     });
 

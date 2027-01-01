@@ -1,107 +1,75 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { gsap, useGSAP, MQ } from '../lib/gsap.js';
-import { scrollToY } from '../lib/useSmoothScroll.js';
-import { PERKS } from '../data/content.js';
-import { FLOORS, VIEW_BOX, litShape } from '../lib/towerGeometry.js';
-import dusk from '../assets/tower-dusk.webp';
-import lit from '../assets/tower-lit.webp';
+import { AREAS, PERKS } from '../data/content.js';
+import SectionHead from '../components/SectionHead.jsx';
 import './Perks.css';
 
-const N = PERKS.length;
-const full = litShape(FLOORS);
+// Jamoa nuqtalari: markazdagi manzilga ulanadi
+const TEAM = [[34, 30], [18, 92], [88, 128], [212, 26], [276, 72], [226, 126]];
+const HUB = [152, 78];
 
-/** Bo'lim ekranda to'xtaydi. Scroll binoni qavatma-qavat yoritadi va qulayliklarni almashtiradi. */
+/** Har qulaylikning o'z chizmasi: ma'noni ko'rsatadi, bezak emas. */
+const ART = {
+  tax: () => <p className="perk__zero">0<i>%</i></p>,
+  // Kvadratlar yuzasi haqiqiy nisbatda: 30, 70 va 200 m²
+  office: () => (
+    <ul className="perk__areas">
+      {AREAS.map((m2) => <li key={m2} style={{ '--side': Math.sqrt(m2 / 200) }}><span>{m2} m²</span></li>)}
+    </ul>
+  ),
+  virtual: () => (
+    <svg className="perk__net" viewBox="0 0 304 156">
+      {TEAM.map(([x, y]) => <line key={`${x}-${y}`} pathLength="1" x1={HUB[0]} y1={HUB[1]} x2={x} y2={y} />)}
+      {TEAM.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="6" />)}
+      <rect x={HUB[0] - 17} y={HUB[1] - 17} width="34" height="34" rx="7" />
+    </svg>
+  ),
+  gear: () => <p className="perk__tag"><span>Boj</span><b>0</b></p>,
+  money: () => <p className="perk__money"><span>$</span><span>€</span><span>¥</span></p>,
+  talent: () => <p className="perk__visa">IT-visa</p>,
+};
+
 export default function Perks() {
   const root = useRef(null);
-  const trigger = useRef(null);
-  const [active, setActive] = useState(0);
 
   useGSAP(() => {
-    gsap.matchMedia().add(MQ.motion, () => {
-      const q = gsap.utils.selector(root);
-      const clip = q('.perks__clip')[0];
-      const edge = q('.perks__edge')[0];
-      const light = { level: 0 };
-      const draw = () => {
-        const s = litShape(light.level);
-        clip.setAttribute('points', s.clip);
-        edge.setAttribute('points', s.edge);
-      };
-      draw();
+    const mm = gsap.matchMedia();
+    const on = (trigger, start, end) => ({ scrollTrigger: { trigger, start, end, scrub: 0.6 } });
 
-      // Panel pastdan kelayotganda ramkaga kengayadi
-      gsap.fromTo('.perks__frame', { clipPath: 'inset(0px 7% round 60px)' }, {
-        clipPath: 'inset(0px 0% round 28px)',
-        scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top top', scrub: true },
+    mm.add(MQ.motion, () => {
+      // Har blok kirib kelganda sal kattalashib joyiga o'tiradi
+      gsap.utils.toArray('.perk').forEach((el) => {
+        gsap.from(el, { y: 70, scale: 0.94, opacity: 0, transformOrigin: '50% 100%', ease: 'sine.out', ...on(el, 'top 102%', 'top 68%') });
       });
-
-      const tl = gsap.timeline({
-        onUpdate: () => setActive(Math.min(N - 1, Math.floor(tl.time()))),
-        scrollTrigger: { trigger: '.perks__pin', start: 'top top', end: `+=${N * 70}%`, pin: true, scrub: true },
-      });
-      trigger.current = tl.scrollTrigger;
-
-      // 1 birlik vaqt = 1 qulaylik, oxirida yarim birlik to'liq bino uchun
-      tl.to(light, { level: FLOORS, duration: N, onUpdate: draw }, 0)
-        .fromTo('.perks__camera', { yPercent: -17, scale: 1.5 }, { yPercent: 15, scale: 1.5, duration: N - 0.6 }, 0)
-        .to('.perks__camera', { yPercent: 0, scale: 1, duration: 1, ease: 'power1.inOut' }, N - 0.6)
-        .to('.perks__edge', { opacity: 0, duration: 0.3 }, N - 0.3)
-        .fromTo('.perks__rail-fill', { scaleY: 0 }, { scaleY: 1, duration: N }, 0);
-
-      q('.perk').forEach((el, i) => {
-        if (i > 0) tl.fromTo(el, { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, ease: 'power2.out' }, i - 0.06);
-        if (i < N - 1) tl.to(el, { yPercent: -40, autoAlpha: 0, duration: 0.22, ease: 'power2.in' }, i + 0.74);
-      });
-      tl.to({}, { duration: 0.1 }, N + 0.4);
-
-      return () => { trigger.current = null; };
+      // Chizmalar ham scroll bilan "aytib beradi"
+      gsap.from('.perk__zero', { scale: 0.45, transformOrigin: '0 100%', ease: 'sine.out', ...on('.perk--tax', 'top 90%', 'top 22%') });
+      gsap.from('.perk__areas li', { scale: 0, transformOrigin: '0 100%', stagger: 0.25, ease: 'sine.out', ...on('.perk--office', 'top 85%', 'top 35%') });
+      gsap.timeline(on('.perk--virtual', 'top 82%', 'top 35%'))
+        .from('.perk__net line', { strokeDashoffset: 1, stagger: 0.12 }, 0)
+        .from('.perk__net circle', { scale: 0, transformOrigin: '50% 50%', stagger: 0.12, duration: 0.3 }, 0.3);
+      gsap.from('.perk__tag', { rotation: -28, transformOrigin: '14% 50%', ease: 'sine.out', ...on('.perk--gear', 'top 90%', 'top 40%') });
+      gsap.from('.perk__money span', { yPercent: 75, opacity: 0, stagger: 0.25, ease: 'sine.out', ...on('.perk--money', 'top 88%', 'top 48%') });
+      gsap.from('.perk__visa', { rotation: 14, x: 60, ease: 'sine.out', ...on('.perk--talent', 'top 88%', 'top 48%') });
     });
   }, { scope: root });
 
-  const goTo = (i) => {
-    const st = trigger.current;
-    if (!st) return;
-    const at = (i + 0.4) / st.animation.duration();
-    scrollToY(st.start + (st.end - st.start) * at);
-  };
-
   return (
-    <section className="perks" id="qulaylik" ref={root}>
-      <div className="perks__pin">
-        <div className="perks__frame">
-          <div className="perks__scene" aria-hidden="true">
-            <svg className="perks__camera" viewBox={VIEW_BOX} preserveAspectRatio="xMidYMid slice">
-              <defs><clipPath id="lit"><polygon className="perks__clip" points={full.clip} /></clipPath></defs>
-              <image href={dusk} x="430" y="0" width="484" height="756" />
-              <image href={lit} x="430" y="0" width="484" height="756" clipPath="url(#lit)" />
-              <polyline className="perks__edge" points={full.edge} />
-            </svg>
-          </div>
-          <div className="perks__side">
-            <h2><b>Har qavatda</b> <span>bitta qulaylik</span></h2>
-            <div className="perks__body">
-              <div className="perks__rail">
-                <span className="perks__rail-fill" />
-                {PERKS.map((p, i) => (
-                  <button key={p.title} type="button" aria-label={p.title} aria-current={i === active} onClick={() => goTo(i)} />
-                ))}
+    <section className="perks sec wrap" id="qulaylik" ref={root}>
+      <SectionHead strong="Rezident bo‘lsangiz," rest="nima o‘zgaradi">Soliqdan ofisgacha. Har birining sharti yonida yozilgan.</SectionHead>
+      <div className="perks__grid">
+        {PERKS.map((p) => {
+          const Art = ART[p.id];
+          return (
+            <article className={`perk perk--${p.id}`} key={p.id}>
+              <div className="perk__art" aria-hidden={p.id !== 'tax'}><Art /></div>
+              <div className="perk__copy">
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                <small>{p.term}{p.link && <> <a href={p.link[0]} target="_blank" rel="noopener">{p.link[1]}</a></>}</small>
               </div>
-              <div className="perks__stack">
-                {PERKS.map((p) => (
-                  <article className="perk" key={p.title}>
-                    <p className="perk__short">{p.short}</p>
-                    <h3>{p.title}</h3>
-                    <p>{p.text}</p>
-                    {p.points && <ul>{p.points.map((t) => <li key={t}>{t}</li>)}</ul>}
-                    {p.areas && <ul className="perk__areas">{p.areas.map((t) => <li key={t}>{t}</li>)}</ul>}
-                    {p.after && <p>{p.after} <a href={p.link[0]} target="_blank" rel="noopener">{p.link[1]}</a></p>}
-                  </article>
-                ))}
-              </div>
-            </div>
-            <p className="perks__note">Qavatlar ramziy: binodagi haqiqiy joylashuvni bildirmaydi.</p>
-          </div>
-        </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

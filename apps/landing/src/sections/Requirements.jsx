@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, MQ } from '../lib/gsap.js';
 import { ACTIVITIES, MUSTS } from '../data/content.js';
-import SectionHead from '../components/SectionHead.jsx';
 import './Requirements.css';
 
 /** Kompyuterda kartochkalar lentasi yonga yuradi, telefonda bir-birining ustiga taxlanadi. */
@@ -12,9 +11,22 @@ export default function Requirements() {
     const mm = gsap.matchMedia();
 
     mm.add(MQ.motion, () => {
-      gsap.timeline({ scrollTrigger: { trigger: '.req__musts', start: 'top 92%', end: 'top 50%', scrub: true } })
-        .from('.req__line', { scaleX: 0, duration: 1.4 }, 0)
-        .from('.req__musts div', { y: 90, opacity: 0, stagger: 0.3, duration: 0.8, ease: 'power2.out' }, 0.1);
+      gsap.from('.req__intro h2 > *', { x: -120, opacity: 0, stagger: 0.2, ease: 'sine.out', scrollTrigger: { trigger: '.req__intro', start: 'top 95%', end: 'top 45%', scrub: 0.6 } });
+
+      // Har shart ekran o'rtasiga yaqinlashganda belgilanadi, chapdagi hisob shunga qarab o'sadi
+      const score = root.current.querySelector('.req__score b');
+      const rows = gsap.utils.toArray('.must').map((row) => {
+        const q = gsap.utils.selector(row);
+        return gsap.timeline({ onUpdate: () => count(), scrollTrigger: { trigger: row, start: 'top 82%', end: 'top 48%', scrub: 0.6 } })
+          .from(q('h3'), { color: '#B4BEC8', duration: 1 }, 0)
+          .from(q('.must__box rect'), { scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'sine.out' }, 0.25)
+          .from(q('.must__box path'), { strokeDashoffset: 1, duration: 0.4 }, 0.7);
+      });
+      function count() {
+        score.textContent = rows.filter((tl) => tl.progress() > 0.75).length;
+      }
+      score.textContent = 0;
+      return () => { score.textContent = MUSTS.length; };
     });
 
     mm.add(MQ.wide, () => {
@@ -50,12 +62,23 @@ export default function Requirements() {
 
   return (
     <section className="req sec" id="talab" ref={root}>
-      <div className="wrap">
-        <SectionHead strong="Kim rezident" rest="bo‘la oladi">Uchta shart bir vaqtda bajarilishi kerak. Faoliyatingiz quyidagi 30 turdan kamida bittasiga tushsin.</SectionHead>
-        <div className="req__musts">
-          <span className="req__line" />
-          {MUSTS.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}
+      <div className="wrap req__top">
+        <div className="req__intro">
+          <h2><b>Kim rezident</b> <span>bo‘la oladi</span></h2>
+          <p>Uchta belgi ham qo‘yilsa, ariza topshirasiz.</p>
+          <p className="req__score" aria-hidden="true"><b>{MUSTS.length}</b><span>/{MUSTS.length}</span></p>
         </div>
+        <ol className="req__sheet">
+          {MUSTS.map(([title, text]) => (
+            <li className="must" key={title}>
+              <svg className="must__box" viewBox="0 0 64 64" aria-hidden="true">
+                <rect width="64" height="64" rx="16" />
+                <path pathLength="1" d="M18 33.5 28 43.5 47 22.5" />
+              </svg>
+              <div><h3>{title}</h3><p>{text}</p></div>
+            </li>
+          ))}
+        </ol>
       </div>
       <div className="req__pin">
         <div className="wrap req__bar">

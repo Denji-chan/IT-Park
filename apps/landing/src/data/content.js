@@ -37,58 +37,54 @@ export const NUMBERS = [
   ['1%+', 'IT Parkka oylik ajratma'],
 ];
 
+// Qulayliklar: `id` blokning o'rni va rasmini belgilaydi (Perks.jsx, Perks.css). `term` qisqa shart.
 export const PERKS = [
   {
-    title: 'Soliq imtiyozi',
-    short: '0% foyda solig‘i',
-    text: 'Rezident barcha turdagi soliqlar va ijtimoiy soliqdan ozod. Xodim daromad solig‘i qat’iy 7,5%.',
-    points: [
-      'Ofertadagi muddat: 2028-yil 1-yanvargacha.',
-      'Eksport daromadning yarmidan ko‘p bo‘lsa: 2040-yilgacha, QQSdan tashqari.',
-      'Imtiyoz reyestrga kirgan oydan keyingi oyning 1-kunidan ishlaydi.',
-    ],
+    id: 'tax',
+    title: 'Foyda solig‘i', // ulkan "0%" shu sarlavhadan oldin o'qiladi
+    text: 'Ijtimoiy soliq ham 0%. Xodim daromad solig‘i 7,5%.',
+    term: 'Viloyat markazida eksport qiladigan kompaniyalar uchun.',
   },
   {
-    title: 'Bojsiz uskuna',
-    short: 'o‘z ehtiyoji uchun',
-    text: 'O‘zbekistonda ishlab chiqarilmaydigan uskuna, butlovchi qism va dasturlarni tasdiqlangan ro‘yxat bo‘yicha bojxona to‘lovisiz olib kirasiz. Bojxona yig‘imi to‘lanadi.',
-    points: ['Uch yil ichida boshqa maqsadda ishlatilsa, imtiyoz summasi penya bilan undiriladi.'],
+    id: 'office',
+    title: 'Ofis ijarasi arzonroq',
+    text: 'Tez internet, uzluksiz tok, 24 soat qo‘riqlash.',
+    term: 'Narxi va bo‘sh joylarni filialdan so‘rang.',
+    link: [LINKS.office, 'Ijara arizasi'],
   },
   {
-    title: 'Valyutada to‘lov',
-    short: 'eksport tushumidan',
-    text: 'Xorijiy ta’sischiga dividend, chet ellik mutaxassisga ish haqini valyutada, xalqaro kartaga o‘tkazasiz.',
-    points: ['Onlayn do‘konlar orqali eksport uchun alohida shartnoma kerak emas.'],
+    id: 'virtual',
+    title: 'Ofissiz ham yuridik manzil bor',
+    text: 'Jamoa istalgan joydan ishlaydi.',
+    term: 'Rahbar O‘zbekiston fuqarosi bo‘lishi kerak.',
   },
   {
-    title: 'Chet ellik mutaxassis',
-    short: 'ruxsatnomasiz',
-    text: 'Chet ellik mutaxassisni mehnat faoliyati uchun tasdiqnoma olmasdan ishga olasiz.',
-    points: ['Ta’sischi va mutaxassislar IT-visa uchun tavsiya so‘rashi mumkin.'],
+    id: 'gear',
+    title: 'Uskuna bojsiz keladi',
+    text: 'O‘zbekistonda chiqmaydigan uskuna va dasturlar uchun.',
+    term: 'Tasdiqlangan ro‘yxat bo‘yicha.',
   },
   {
-    title: 'Virtual ofis',
-    short: 'manzil bor, ijara yo‘q',
-    text: 'Kompaniyaga yuridik manzil beriladi, jamoa esa xohlagan joyidan ishlaydi. Ariza shaxsiy kabinet orqali topshiriladi.',
-    points: [
-      'Shart: kompaniya rahbari O‘zbekiston fuqarosi bo‘lishi kerak.',
-      'Shartnomadan keyin ta’sis hujjatidagi manzil o‘zgartiriladi.',
-    ],
+    id: 'money',
+    title: 'Chet elga valyutada to‘laysiz',
+    text: 'Xorijiy ta’sischiga dividend, chet ellik xodimga maosh.',
+    term: 'Eksport tushumidan.',
   },
   {
-    title: 'Ofis ijarasi',
-    short: 'arzonlashtirilgan narx',
-    text: 'Tez internet, uzluksiz elektr va 24 soatlik qo‘riqlash bilan ofis. Arizada kerakli maydonni tanlaysiz:',
-    areas: ['0–30 m²', '30–70 m²', '70–200 m²', '200 m² dan katta'],
-    after: 'Narx va bo‘sh joylar ochiq e’lon qilinmagan, Nukus filialidan so‘rang.',
-    link: [LINKS.office, 'Ijara arizasini ochish'],
+    id: 'talent',
+    title: 'Chet ellik xodimga ruxsatnoma shart emas',
+    text: 'Mehnat tasdiqnomasini olmasdan ishga olasiz.',
+    term: 'IT-visa uchun tavsiya ham so‘rash mumkin.',
   },
 ];
 
+// Rasmiy ijara arizasidagi maydon chegaralari, m²
+export const AREAS = [30, 70, 200];
+
 export const MUSTS = [
-  ['Yuridik shaxs', 'Kompaniya O‘zbekistonda davlat ro‘yxatidan o‘tgan.'],
-  ['Ruxsat etilgan faoliyat', 'Nizomning 2-ilovasidagi ro‘yxatda bor. Boshqa ish bilan shug‘ullanib bo‘lmaydi.'],
-  ['Asosli biznes-reja', 'Xizmatlar, hajm, daromad modeli va kutilayotgan natija raqamlarda.'],
+  ['Kompaniyangiz bor', 'O‘zbekistonda davlat ro‘yxatidan o‘tgan yuridik shaxs.'],
+  ['Ishingiz ro‘yxatda', 'Quyidagi 30 faoliyat turidan kamida bittasi. Boshqa ish bilan shug‘ullanib bo‘lmaydi.'],
+  ['Rejangiz tayyor', 'Biznes-rejada xizmat, hajm va daromad raqamlarda yozilgan. Ekspertlar shuni ko‘rib chiqadi.'],
 ];
 
 // Raqam: nizom 2-ilovasidagi tartib raqami
@@ -128,6 +124,9 @@ export const LOSS = [
 export const FAQ = [
   ['Nukusdagi kompaniya ham soliqdan ozodmi?', '2026-yil 3-dekabrda e’lon qilinishicha, poytaxt va viloyat markazlarida soliq imtiyozi faqat eksportga ishlaydigan IT kompaniyalarga qoladi, chekka tumandagi rezidentlar esa barcha soliqlardan ozod bo‘ladi. Nukusga qaysi qoida va qachondan qo‘llanishini filialdan aniqlang.'],
   ['Eksport ulushi qancha bo‘lishi kerak?', '2027-yil 1-yanvardan kamida 35%. Bajarilsa, ajratma 1%. Bajarilmasa, yillik daromad 5–100 mlrd so‘m bo‘lganda 2%, undan oshganda 3%. Daromad 5 mlrd so‘mgacha bo‘lsa, har holda 1%.'],
+  ['Soliq imtiyozi qachon boshlanadi va qachongacha?', 'Kompaniya reyestrga kirgan oydan keyingi oyning 1-kunidan boshlanadi. Ofertada 2028-yil 1-yanvargacha deyilgan. Eksport daromadning yarmidan ko‘p bo‘lsa, 2040-yilgacha, QQSdan tashqari.'],
+  ['Bojsiz olib kelgan uskunani sotsam bo‘ladimi?', 'Uch yil davomida faqat o‘z ehtiyojingiz uchun ishlatasiz. Boshqa maqsadda ishlatilsa, imtiyoz summasi penya bilan undiriladi. Bojxona yig‘imi esa boshidan to‘lanadi.'],
+  ['Virtual ofis qanday olinadi?', 'Shaxsiy kabinet orqali ariza berasiz. Shartnomadan keyin ta’sis hujjatidagi yuridik manzil o‘zgartiriladi. Kompaniya rahbari O‘zbekiston fuqarosi bo‘lishi kerak.'],
   ['Startapman, biznes-rejam tayyor emas. Nima qilay?', '“Raqamli startaplar” dasturi ishtirokchisiga rezident maqomi umumiy talablarsiz, to‘g‘ridan-to‘g‘ri beriladi. Ajratma odatda 1%. Dasturdan chiqsangiz, maqom ham bekor bo‘ladi.'],
   ['Ofis ijarasi tekin bo‘lishi mumkinmi?', 'Hududdagi eksportchilar uchun “Zero Risk” dasturida bo‘sh joylarni tekin ijaraga berish muddati uch yilga uzaytirilishi e’lon qilingan. Nukus binosida joy borligini filial tasdiqlaydi.'],
   ['Maqomdan o‘zim voz kechsam bo‘ladimi?', 'Ha, yozma ariza berasiz. Soliq imtiyozi keyingi oyning 1-kunidan, bojxona imtiyozi darhol to‘xtaydi. To‘langan ajratma qaytarilmaydi.'],
